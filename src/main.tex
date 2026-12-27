@@ -1,0 +1,668 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\papername}{A cube-root logarithmic bound for prefix discrepancy of weighted edge vectors}
+\newcommand{\byline}{Zhonghan Wang}
+\newcommand{\credit}{Zhonghan Wang}
+\newcommand{\rights}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\hypersetup{pdftitle={A cube-root logarithmic bound for prefix discrepancy of weighted edge vectors},pdfauthor={Zhonghan Wang}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\T}{\mathcal T}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\papername}
+\author{\byline}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a prescribed sequence of $n$ vectors of the form
+$a e_i-b e_j$, with distinct endpoints and $0\le a,b\le 1/2$,
+admits a single signing whose partial sums have maximum norm
+$O((\log(2n))^{1/3})$. The bound is independent of the number of
+coordinates. We prove a stronger inequality for real weights on a binary
+tree. A convex potential with decreasing rank weights controls the energy
+in small coefficients of a contracted walk. A dyadic normalization lets
+us apply this estimate even when the two endpoint weights differ.
+The result gives the same order of integrality gap for the maximum
+flow-time assignment relaxation on unrelated machines.
+\end{abstract}
+
+\section{The bound and its scope}
+For $m\ge2$ and $n\ge1$, fix an ordered list
+\[
+ v_t=a_t e_{i_t}-b_t e_{j_t}\in\R^m,\qquad
+ i_t\ne j_t,\quad 0\le a_t,b_t\le 1/2,\qquad 1\le t\le n .
+\]
+Write $B(n)=(\log(2n))^{1/3}$, with natural logarithms.
+\begin{thm}\label{main}
+There is an absolute $C_A$ such that some $\varepsilon\in\{-1,1\}^n$
+satisfies
+\[
+ \max_{0\le u\le n}\norm{\sum_{t\le u}\varepsilon_t v_t}_\infty
+ \le C_A B(n).
+\]
+For this same signing the sum on any coordinate over any nonempty
+consecutive interval is at most $2C_A B(n)$ in absolute value.
+\end{thm}
+
+The interval assertion follows by subtracting prefixes. In particular it
+bounds the one-sided interval objective in Section 4 of Bansal,
+Rohwedder and Svensson \cite{brs}, with the column indices ranging
+from 1 to $n$ and singletons included. We leave open whether the
+one-sided objective admits an absolute constant bound.
+
+The general Euclidean-unit-column prefix bound of Banaszczyk
+\cite{ban,brs} gives $O(\sqrt{\log(2n)})$ here after unused coordinates
+are removed. Hollom \cite{hol} simultaneously controls the endpoint
+in maximum norm and all partial sums in Euclidean norm. His path
+bound scales as $\sqrt m$. We use his rounding argument and the
+contracted walk from \cite{sb,hol}. The new estimate we need concerns
+the small entries in individual observation rows of that walk.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Estimate & Quantity & Bound up to constants\\
+\midrule
+General prefix bound \cite{ban} & All prefixes, maximum norm & $\sqrt{\log(2mn)}$\\
+Simultaneous bound \cite{hol} & Path in $\ell_2$, endpoint in $\ell_\infty$ & $\sqrt m$, $1$\\
+Theorem~\ref{main} & All prefixes, maximum norm & $(\log(2n))^{1/3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here a weighted edge vector has two distinct endpoints with opposite prescribed signs and independently chosen magnitudes. Our argument
+is existential. It first tests a linear inequality against arbitrary
+real arc weights. In this test one may suppress branching at a small
+fraction of the weighted levels. A separation argument then restores
+both successors at every node of the original tree. The tree has
+exponential size. We give no polynomial-time rounding algorithm.
+
+\section{Arc weights and simultaneous signs}
+Use the full binary tree of depth $n$. A node is a word $h$ in
+$\{-1,1\}$, and $h+$ and $h-$ denote its two children. An arc is
+indexed by its child. For each coordinate $i$ let $p_{i,t}$ be any
+real array on the arcs entering depth $t$. Write $\pi$ for summing
+the two children of each parent. Use the zero array at depth $n+1$.
+At a given level abbreviate $i=i_t,j=j_t,a=a_t,b=b_t$. Put
+\begin{align*}
+ m_{it}&=\norm{p_{i,t}}_1,&
+ E_{it}&=m_{it}-\norm{\pi p_{i,t}}_1,\\
+ D_{it}&=\norm{p_{i,t}-\pi p_{i,t+1}}_1,&
+ M_i&=\sum_{t=1}^n D_{it},\qquad M=\sum_i M_i,\\
+ q_t&=a p_{i,t}-b p_{j,t},&
+ D_t&=\norm{\pi q_t}_1,\\
+ d_t&=\sum_{|h|=t-1}(q_t(h+)-q_t(h-)),&
+ d_t^*&=\sum_{|h|=t-1}|q_t(h+)-q_t(h-)|.
+\end{align*}
+In particular $D_{in}=m_{in}$. The terminal term is essential.
+
+\begin{lem}\label{tree}
+For $K,\kappa\ge0$, the inequality
+$\sum_t(d_t-\kappa D_t)\le KM$ for all real arc weights is equivalent
+to the existence of states and controls satisfying
+\[
+ z_\varnothing=0,\quad \norm{z_h}_\infty\le K,\quad
+ |s_h|\le\kappa,\quad
+ z_{h\xi}=z_h+(s_h+\xi)v_{|h|+1}\quad(\xi=\pm1)
+\]
+with controls at internal nodes. If $\kappa\le2$, these states give
+one signing with prefix bound $K$.
+\end{lem}
+\begin{proof}
+Take the residuals $z_h+(s_h+\xi)v_{|h|+1}-z_{h\xi}$ on all arcs.
+Their set over the boxes is compact and convex. The minimum pairing
+with $p$ is $\sum_t(d_t-\kappa D_t)-KM$. Indeed, the control
+coefficient at a parent is the sum of its two $q$ entries, and each
+nonroot state's coefficient is outgoing weight minus incoming weight.
+Strict separation from zero proves the equivalence.
+
+Start with unit mass at the root. At each level let $\bar s$ be the
+current mass average of the controls. Set $\varepsilon_t=1$ if
+$\bar s\ge0$ and $-1$ otherwise. Send the proportion
+$(1+\varepsilon_t-\bar s)/2$ of every parent's mass to its positive
+child and the rest to its negative child. This proportion lies in
+$[0,1]$. The mean state increases by exactly $\varepsilon_t v_t$.
+Induction gives the assertion simultaneously in all coordinates.
+\end{proof}
+
+Set $A_t=a m_{it},\,B_t=b m_{jt},\,T_t=\max(A_t,B_t)$ and
+$r_t=\norm{q_t}_1/T_t$ when $T_t>0$. Discard zero denominators in
+conditions on $r_t$. Constants denoted by $C$ may increase.
+\begin{prop}\label{band}
+For any real arc weights and $0<\rho\le\tau\le2$,
+\[
+ \sum_{\substack{\rho\le r_t\le\tau\\d_t^*>(15/8)D_t}} d_t^*
+ \le C(\log(2\tau/\rho))^{1/3} M .
+\]
+\end{prop}
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Projection contracts the one-norm, hence $m_{it}\le M_i$ by backward
+induction. Apply Proposition~\ref{band} on $[1/n,2]$. Below that
+range $\sum d_t^*\le\sum_t T_t/n\le M/2$. Every positive term
+$d_t-(15/8)D_t$ is at most $d_t^*$ and meets the gain condition.
+Apply Lemma~\ref{tree} with $\kappa=15/8$.
+\end{proof}
+
+\section{A density and two continuations}
+Unsubscripted norms are Euclidean. Translation distance is half
+the $L^1$ distance between a density and its translate. The following
+scalar cutoff argument uses the construction of \cite[Appendix A]{hol}.
+We retain an exponential tail for the second family of rows.
+\begin{lem}\label{density}
+Let $\mathcal F,\mathcal G$ be finite families of rows of Euclidean
+norm at most one, with all coordinate rows in $\mathcal F$. Suppose
+for every column $k$ that
+\[
+ \sum_{f\in\mathcal F}\norm f^2 f_k^2\le K,\qquad
+ \sum_{g\in\mathcal G}g_k^2\le P,\qquad P\ge1.
+\]
+There is an even compactly supported probability density with translation
+distance at most $1/5$ in every direction $5e_k$. On the convex hull
+of its support,
+\[
+ |fx|\le A_K,\qquad |gx|\le A_K\sqrt{\log(2P)} .
+\]
+Here $A_K$ depends only on $K$.
+\end{lem}
+\begin{proof}
+Form the rows $h=f/4$ and $h=g/(4\sqrt{\log(2P)})$. Multiply the
+standard Gaussian by all factors
+$\psi(hx)$, where $\psi(z)=[1-(|z|-1)_+^3]_+^4$, and normalize to
+a density $q$. The coordinate rows ensure compact support. All
+factors equal one near zero. Each is log-concave since its base
+is concave and positive in the interior of its support.
+
+Delete one factor and let $V$ be the product of the others.
+For the standard Gaussian density $\gamma$, the function
+$Z(a)=\int\gamma(x-a)V(x)\,\dd x$ is even and log-concave by
+Pr\'ekopa's marginal theorem \cite{pre}. Thus $Z(a)\le Z(0)$.
+Completing the square gives
+$\E_{-h}e^{\lambda hX}\le e^{\lambda^2\norm h^2/2}$ under the
+normalized deletion law. Consequently
+\[
+ p_h=\Pr_{-h}(|hX|>1)\le 2e^{-1/(2\norm h^2)}<1/2,\qquad
+ \E_{-h}\psi(hX)\ge1-p_h
+\]
+with zero tail for a zero row. This includes $P=1$ without requiring
+$\norm h\le1/4$ for the second family.
+
+On $0<r=|z|-1<1$ we have
+$-\psi(\log\psi)''=24r(1-r^3)^3+36r^4(1-r^3)^2\le60$.
+It vanishes on the central plateau. The extension by zero is $C^2$,
+and $\partial_{kk}q$ vanishes on the zero set. Integrating the
+identity $(\partial_k q)^2/q=\partial_{kk}q-q\partial_{kk}\log q$
+on the positive set and using the deletion bound for each term gives
+\[
+ I_k=\int_{q>0}(\partial_k q)^2/q
+ \le 1+120\sum_h h_k^2p_h
+ \le 1+120\left(\frac{K}{64}+
+ \frac{2P(2P)^{-8}}{16\log(2P)}\right).
+\]
+We used $p_h\le\norm f^2/4$ and $p_h\le2(2P)^{-8}$ respectively.
+Since $\int|\partial_k q|\le\sqrt{I_k}$, dilation by a sufficiently
+large factor depending only on $K$ gives the translation bound.
+The supporting slabs are convex. For $K=2$, $I_k<5$, so dilation
+by 32 gives distance at most $5\sqrt5/64$ and $A_2=256$.
+\end{proof}
+
+\begin{lem}\label{branch}
+For such a density let $N$ be strictly lower triangular with
+$\norm{Nx}_\infty\le1/4$ on the convex hull of its support.
+There are controls $|s_h|\le7/4$ on a full binary tree so that for
+each path $\xi$ there is a point $x$ in this convex hull satisfying
+\[
+ (x-Nx)_t=s_{\xi_{<t}}+\xi_t\quad\text{for every }t.
+\]
+\end{lem}
+\begin{proof}
+This is a direct consequence of the interval in the proof of
+\cite[Lemma 3.2]{hol}, based on the splitting method of \cite{kl}.
+We detail how to keep both continuations. In reverse coordinate order
+adjoin one bit at a time. For the current density $f(x,b)$ with old
+labels $b$, take half the maximum and half the minimum of
+$f(x+(5/2)e_t,b)$ and $f(x-(5/2)e_t,b)$ as the densities for new
+labels 0 and 1 respectively. Their sum preserves the mean and the
+joint law of old labels. Sorting pairs contracts the one-norm, so
+integrating over $x$ and summing over labels shows that no translation
+distance increases. The probability $p$ of the new bit being 1 is
+half the overlap at shift $5e_t$, hence at least $2/5$.
+
+Undo the bits in forward order. Each history carries its own probability
+law on the positive set of the corresponding stage, with the original
+joint law of remaining bits. For bit 0 send the point to a positive
+parent, preferring the positive shift when available. For bit 1 both
+shifts are available. Use probability $\theta$ for the positive shift.
+Other coordinates and remaining labels are unchanged. Thus the
+invariant holds for either choice of $\theta$. The current coordinate
+still has mean zero before this update. Its new mean is
+$c+(5/2)p(2\theta-1)$, where $|c|\le(5/2)(1-p)\le3/2$.
+Taking $\theta=1/2\pm1/(5p)$ gives the two means $c\pm1$.
+
+At a leaf the mean $x$ belongs to the convex hull of the original
+compact support. Later operations never change earlier means.
+Consequently $(Nx)_t$ is common to every leaf below the current
+parent. Taking $s_h=c-(Nx)_t$ proves the claim.
+\end{proof}
+
+\section{Energy of small coefficients}
+For update vectors $\norm{u_t}\le\sigma\le1/2$, let $R_0=0$ and
+\[
+ R_tx=(I-u_tu_t^\top)R_{t-1}x+u_tx_t,\qquad
+ (Nx)_t=u_t^\top R_{t-1}x .
+\]
+This is the contracted walk used in \cite{sb,hol}. Writing $z=R_{t-1}x$
+and $v=u_t^\top z$, expansion gives
+\[
+ \norm{R_tx}^2-\norm z^2
+ =x_t^2-v^2-(1-\norm{u_t}^2)(x_t-v)^2 .
+\]
+Summing shows that $R_t,N$ have operator norm at most one. Every
+row of $N$ has norm at most $\sigma$. A unit input at time $j$
+creates state $u_j$ and zero earlier offsets. Summing the identity
+after that time bounds the norm of column $j$ of $N$ by $\sigma$.
+Thus the family of coordinate rows and rows of $N/\sigma$ satisfies
+Lemma~\ref{density} with $K=2$. Fix $\sigma=1/1024$ so that
+$\sigma A_2\le1/4$.
+
+Suppose each nonzero column satisfies
+$c_t=\max(a_t,b_t)\in[1/4,1/2]$ and $|a_t-b_t|\le\delta c_t$.
+For $0<\eta\le1$ lift the update to two copies of $\R^m$ by setting
+\[
+ v_t^0=c_t(e_{i_t}-e_{j_t}),\qquad
+ w_t=(v_t-v_t^0)/\delta,\qquad u_t=\sigma(v_t^0,\eta w_t).
+\]
+Use $w_t=0$ when $\delta=0$, and zero updates for zero columns.
+At most one entry of $w_t$ is nonzero and $\norm{w_t}\le1/2$.
+Thus $\norm{u_t}\le\sigma$. Adding the first block and $\delta/\eta$
+times the second, then dividing by $\sigma$, recovers the prefix
+with coefficients $x_t-(Nx)_t$.
+
+\begin{lem}\label{small}
+For any first-block observation row $f=e_i^\top R_t$ and $0<x\le1$,
+\[
+ \sum_{j:\,|f_j|\le x} f_j^2\le C_\sigma(\sqrt x+\eta^{2/3}).
+\]
+\end{lem}
+\begin{proof}
+Run the transposed recursion backward from $(y,z)=(e_i,0)$ at $t$.
+At each nonzero step write $u=(\beta(e_p-e_q),w)$, where
+$\sigma/4\le\beta\le\sigma/2$ and $\norm w\le\sigma\eta/2$.
+The entry read out is $d=u^\top(y,z)$ and the next state is
+$(y,z)-du$. This follows by transposing the two terms of $R_t$.
+Energy $E=\norm y^2+\norm z^2$ starts at one and never increases.
+
+Put $\gamma=512(\sqrt x+\eta^{2/3})$. If $\gamma>1$ the row norm
+bound suffices. Otherwise put $k=\lceil10/\gamma\rceil$,
+$h=\gamma^2/12$, and $c_\ell^*=\gamma+(k-\ell)_+h$.
+For decreasingly ordered entries $Q_{(\ell)}$ set
+\[
+ W(Q)=\sum_\ell c_\ell^*Q_{(\ell)},\qquad
+ \Phi(y)=\max_{Q\ge0}\{2y^\top Q-\norm Q^2-2W(Q)\}.
+\]
+By rearrangement, $W$ is the maximum of linear forms and is convex.
+Write $Q=Q(y)$ for the unique optimizer. By monotonicity of the
+subgradient of $W$ restricted to the nonnegative orthant,
+$\norm{Q(y)-Q(y')}^2\le\langle Q(y)-Q(y'),y-y'\rangle$.
+Using the two optimizers as test points bounds
+$\Phi(y+v)-\Phi(y)-2v^\top Q(y)$ between 0 and $2\norm v^2$.
+Thus $\nabla\Phi=2Q$ even at a tie.
+
+Consider the nonnegative quantity
+\[
+ Z=E-\Phi(y)=\norm{y-Q}^2+\norm z^2+2W(Q).
+\]
+Initially testing $Q=e_i$ gives $Z\le 2c_1^*<4\gamma$.
+While $Z\le5\gamma$, decreasing a positive $Q_i$ infinitesimally
+shows $y_i-Q_i\ge\gamma$. Thus there are at most $5/\gamma$
+positive entries. If $Q_p>Q_q$, move a small amount from $p$ to $q$.
+The donor takes the last rank of its tie block and the recipient
+the first of its own. Even a zero recipient takes rank at most
+$5/\gamma+1\le k$. The directional derivative of $W$ is therefore
+at most $-h$. Optimality implies
+\[
+ y_p-y_q\ge Q_p-Q_q+h .
+\]
+
+Interpolate the step by $(y,z)-\lambda du$, $0\le\lambda\le1$.
+At the current point write $\Delta=Q_p-Q_q$ and
+$d_\lambda=(1-\lambda\norm u^2)d$. Our constants give
+\[
+ \sigma h/4>x+(\sigma\eta/2)\sqrt{5\gamma},
+\]
+since the ratio of the right side to the left is at most
+$48/(\sigma\cdot512^2)+24\sqrt5/512^{3/2}<1$.
+While $Z\le5\gamma$, if $\Delta\ne0$, the rank gap in either order
+and $\norm z\le\sqrt{5\gamma}$ give $d_\lambda$ the sign of $\Delta$
+and $|d_\lambda|>\beta|\Delta|+x$. Hence
+$Z'=-2d(d_\lambda-\beta\Delta)\le0$. This also holds at $\Delta=0$,
+including two zero entries. A first crossing of $5\gamma$ is
+impossible. When $|d|\le x$, necessarily $\Delta=0$ throughout that
+step, so $Z$ drops by $(2-\norm u^2)d^2\ge d^2$. Summing these
+drops proves the lemma.
+\end{proof}
+
+\section{Testing levels with comparable gains}
+Retain any set of $k$ levels, replacing other columns by zero while
+keeping all history bits and prices. Recompute $d_t,D_t$ accordingly.
+Suppose on retained levels
+\[
+ d_t>(15/8)D_t,\qquad u_0\le d_t\le Ru_0,\qquad u_0>0,\quad R\ge1 .
+\]
+Write $S=\sum_t d_t$ and $l=\log(2R)$.
+\begin{lem}\label{test}
+In general $S\le C\sqrt l\,M$. If all retained columns satisfy the
+hypotheses of the lift with $\delta=\min(1/2,l^{-2/3})$, then
+$S\le C l^{1/3}M$.
+\end{lem}
+\begin{proof}
+Assume $k>0$. Use the first family of Lemma~\ref{density} just
+specified. Observe coordinates immediately after each update in which
+they occur. Between visits they are unchanged.
+
+For the first bound use $u_t=\sigma v_t$ and take all observation
+rows as $\mathcal G$. For the second put $s=\min(1,l^{-1/3})$
+and use the lift with $\eta=s^{3/2}$, so $\delta/\eta\le\sqrt s$.
+Split each first-block observation $f=f^-+f^+$ at magnitude $s^2$,
+putting equality in $f^-$. Lemma~\ref{small} gives
+$\norm{f^-}^2\le C_\sigma s$. The entries in
+$(2^h s^2,2^{h+1}s^2]$ in absolute value, $h\ge0$, have one-norm
+at most $C_\sigma 2^{-h/2}/s$, by dividing their square sum by the
+lower endpoint. Use the full row norm if the upper endpoint exceeds
+one. Hence $\norm{f^+}_1\le C_\sigma/s$. Include in $\mathcal G$
+the rows $f^-/\sqrt{C_\sigma s}$ and the unmodified second-block
+observations.
+
+In either case $\mathcal G$ has at most $3k$ rows of norm at most
+one. For $Q_j=\sum_{g\in\mathcal G}g_j^2$,
+\[
+ \sum_j d_jQ_j\le 3kRu_0\le3RS .
+\]
+Let $I$ consist of retained levels with $Q_j\le96R$. Retained levels
+outside $I$ have total gain at most $S/32$. Fix inputs outside $I$
+at zero without deleting their state updates. Restricting the two
+families to these free columns preserves the first budget and gives
+$P=96R$ in the second. In particular all rows of $N$ remain controlled.
+
+Apply Lemma~\ref{branch} to the principal submatrix on $I$ in its
+original order. At an omitted input keep the same law on both branches
+and take $s_h=-(Nx)_t$. Thus at each step
+\[
+ x_t-(Nx)_t=s_h+\one_{\{t\in I\}}\xi_t,\qquad
+ |s_h|\le 7/4\ \ (t\in I),\qquad |s_h|\le1/4\ \ (t\notin I).
+\]
+These quantities are consistent on common histories. Write $Y_t$
+for the prefix of the retained columns with these coefficients.
+In the first case $Y_t=R_tx/\sigma$ has maximum norm $O(\sqrt l)$.
+In the second case the coordinate bounds control $f^+$ by its
+one-norm, and the two other observations use the second family.
+Reading back the lift gives
+$\norm{Y_t}_\infty\le C(1/s+\sqrt{sl}+\sqrt s\sqrt l)\le C'l^{1/3}$.
+
+Pair each increment with its arc weight and sum. Collecting state
+coefficients gives $\sum_{it}\langle p_{i,t}-\pi p_{i,t+1},Y_{t,i}\rangle$,
+bounded above by the prefix bound times $M$. Directly, a level in
+$I$ contributes at least $d_t-(7/4)D_t\ge d_t/15$. A retained level
+outside $I$ contributes at least $-D_t/4\ge-2d_t/15$. Zero columns
+contribute nothing. Thus the sum is at least $29S/480$. This proves
+both bounds. The auxiliary tree tests prices only.
+\end{proof}
+
+\section{Proof of Proposition~\ref{band}}
+At any node we may exchange the two entire subtrees including their
+entering arcs, in all coordinates together. Working from the root down
+makes all sibling differences of $q_t$ nonnegative, without changing
+$M_i,D_t,r_t$ or $d_t^*$. Thus $d_t=d_t^*$. Consider only the levels
+in the proposition. Since $|x|+|y|\le|x-y|+|x+y|$,
+\[
+ d_t\le\norm{q_t}_1\le d_t+D_t<(23/15)d_t .
+\]
+
+We record two variation bounds. With $m_{i,n+1}=0$,
+\[
+ \sum_t E_{it}\le M_i,\qquad
+ \sum_t |m_{it}-m_{i,t+1}|\le 2M_i .
+\]
+Indeed $E_{i1}\le m_{i1}$ and
+$E_{i,t+1}\le m_{i,t+1}-m_{it}+D_{it}$ for $t<n$. For the
+second inequality every downward move costs at most $D_{it}$,
+and the total upward movement is at most the total downward movement.
+Write $e_t=aE_{it}+bE_{jt}$. By the reverse triangle inequality
+applied after projection, $|A_t-B_t|\le D_t+e_t$.
+If $T_t>4\min(A_t,B_t)$, then $d_t\le5T_t/4$ and
+$e_t>3T_t/4-(8/15)(5T_t/4)=T_t/12$.
+These levels cost at most $15\sum e_t\le15M/2$.
+
+For dyadic $H=2^h$, $h\in\mathbb Z$, define
+\[
+ \phi(x)=\min(1,(2x-1)_+),\qquad
+ \T_H(u)=8H\phi(\norm u_1/H)u/\norm u_1
+\]
+with zero image at zero. We claim
+\begin{equation}\label{var}
+ \sum_H M(\T_H(p))\le128 M ,
+\end{equation}
+applying the map separately to each row at each depth before
+projecting. For adjacent arrays $u,v$ put $x=\norm u_1,y=\norm v_1$
+and $V=\norm{u-\pi v}_1$. With zero normalized directions at zero,
+\begin{align*}
+ \min(x,y)\norm{u/x-\pi v/y}_1&\le V+|x-y|,\\
+ \sum_H H\min(\phi(x/H),\phi(y/H))&\le4\min(x,y),\\
+ \sum_H H|\phi(x/H)-\phi(y/H)|&\le2|x-y|.
+\end{align*}
+The first bound follows from the triangle inequality, the second
+from a geometric sum. The slopes of $H\phi(x/H)$ are 2 on disjoint
+intervals $(H/2,H)$ and zero elsewhere. This proves the third bound.
+Using the common smaller coefficient for the direction difference,
+we obtain $\sum_H\norm{\T_H(u)-\pi\T_H(v)}_1\le8(4V+6|x-y|)$.
+Summing proves \eqref{var}.
+
+Assign each remaining level to the unique $H$ with
+$2H\le T_t<4H$. Both row masses are at least $H$, since the smaller
+weighted mass is at least $T_t/4$ and both amplitudes are at most
+$1/2$. In this group use the prices $\T_H(p)$ on the entire tree
+and the columns $(A_te_i-B_te_j)/(8H)$, zero elsewhere. On each
+selected level $q_t$ is unchanged entry by entry. The maximum new
+amplitude belongs to $[1/4,1/2)$, and $\rho H\le d_t\le4\tau H$.
+
+Set $R=4\tau/\rho$, $l=\log(2R)$ and $\delta=\min(1/2,l^{-2/3})$.
+Use the second bound of Lemma~\ref{test} for $|A_t-B_t|\le\delta T_t$.
+For the other levels $\norm{q_t}_1\ge|A_t-B_t|>\delta T_t$, hence
+$\delta H<d_t\le8H$. Use the first bound with gain ratio $8/\delta$.
+Together these estimates cost at most
+\[
+ C\big(l^{1/3}+\sqrt{\log(16/\delta)}\big)M(\T_H(p))
+ \le C' l^{1/3} M(\T_H(p)).
+\]
+Sum using \eqref{var} and $l\le3\log(2\tau/\rho)$.
+This proves Proposition~\ref{band}. All these choices were made to
+bound a fixed price functional. Lemma~\ref{tree} is applied just once
+to the original sequence after the bound holds for every real price.
+\hfill$\square$
+
+\section{Flow time on unrelated machines}
+Consider $N\ge1$ jobs with release dates $r_j$, positive processing
+times $p_{ij}$ on eligible machines, and fractional assignments
+$x_{ij}\ge0$ summing to one for each job. Jobs may be preempted but
+cannot migrate in an integral schedule. We use the relaxations of
+\cite{brs,bk}. In the following rounding step, a row $r$ specifies
+a machine and possibly a size class. Each position belongs to one
+row with $p_{ij}\le D_r$. The use of $r$ as a row index is distinct
+from a release date $r_j$.
+
+\begin{lem}\label{round}
+There is an integral assignment supported on the given fractional
+assignment with no increase in any one prescribed linear cost and
+with absolute workload change at most $C_*D_r B(N)$ on every row
+and every closed release interval, where $C_*=4\cdot2^{1/3}C_A$.
+\end{lem}
+\begin{proof}
+Approximate each job's shares on their support by multiples of
+$2^{-L}$ summing to one, rounding down and distributing the shortfall
+in single units. Each row and window suffers error at most $ND_r2^{-L}$.
+For $a=L,\ldots,1$ pair the odd numerators within each job at
+denominator $2^a$. Their count is even. Order the pairs by release
+date with fixed tie breaking. Give each pair the column
+\[
+ (p_{ij}/(2D_r))e_r-(p_{i'j}/(2D_{r'}))e_{r'} .
+\]
+Its rows are distinct. Add one unit to one numerator and subtract one
+from the other as specified by its sign. All numerators become even
+and stay feasible. There are at most $N2^{a-1}$ pairs. Each window
+is consecutive in this order, so Theorem~\ref{main} bounds the change
+by $2C_A 2^{1-a}D_r B(N2^{a-1})$. The initial factor two subtracts
+prefixes. Reversing the entire signing preserves this bound and negates
+the cost change. Choose the cheaper orientation. Skip empty rounds.
+
+As $B(N2^k)\le(1+k)^{1/3}B(N)$, Jensen's inequality for probabilities
+$2^{-k-1}$ on $k\ge0$ gives
+$\sum_{k\ge0}2^{-k}B(N2^k)\le2\cdot2^{1/3}B(N)$.
+Along a subsequence as $L$ tends to infinity the integral assignment
+is constant. The initial cost and workload errors vanish.
+\end{proof}
+
+\begin{thm}\label{maxflow}
+The maximum flow-time assignment LP has integrality gap at most
+$1+C_*B(N)$.
+\end{thm}
+\begin{proof}
+At threshold $T$ the LP forbids $p_{ij}>T$ and requires
+$\sum_{j:r_j\in[s,t]}p_{ij}x_{ij}\le t-s+T$ on each machine.
+This is necessary since these jobs must finish by $t+T$. Apply
+Lemma~\ref{round} with one row per machine and $D_r=T$. Process jobs
+in release order as early as possible. For a job released at $t$,
+let $s$ start its continuous busy period. Its completion time is at
+most $s$ plus the workload released on that machine in $[s,t]$,
+hence at most $t+(1+C_*B(N))T$.
+\end{proof}
+
+For clarity, the converse construction from \cite[Theorem 15]{brs}
+uses $n(m+1)$ jobs. Write $g$ for the minimum, over all signings,
+of the largest signed coordinate sum on a nonempty interval.
+At each integer time $t$ release a job with the two options $2a_t,2b_t$
+and one dedicated job per machine. The dedicated processing times
+are $1-a_t,1-b_t$ at the endpoints and 1 elsewhere. For positive
+amplitudes the LP optimum is 1. Indeed half shares yield unit loads,
+and at any fractional split at least one endpoint has load at least 1.
+Integral loads are $1+\varepsilon_t(v_t)_i$. For a fixed assignment
+the largest release-window workload minus its time length is the
+optimal maximum flow time by the same busy-period argument and the
+necessary capacity inequality. A window $[k,\ell]$ contains
+$\ell-k+1$ batches and has length $\ell-k$. Thus the integral optimum
+is $1+g$. Zero amplitudes follow for the gap comparison by positive
+approximation, since $g$ is a finite minimum of finite maxima of
+continuous functions. This also explains why a bound in the forward
+direction must account separately for the number of pairs per round.
+
+\begin{thm}
+For integer release dates and positive integer processing times, the
+standard time-indexed total flow-time LP has integrality gap
+$O(B(N)(1+\min\{\log N,\log P\}))$, where $P=p_{\max}/p_{\min}$
+uses finite eligible times.
+\end{thm}
+\begin{proof}
+Following \cite[pp.~4--5]{bk}, let $y_{ijt}\ge0$ be the service
+in unit slot $t\ge r_j$ with
+$\sum_{it}y_{ijt}/p_{ij}=1$ and $\sum_{j:r_j\le t}y_{ijt}\le1$
+for each $i,t$. Excess service can be discarded. The objective is
+\[
+ F=\sum_{ijt}\big((t-r_j)/p_{ij}+1/2\big)y_{ijt}.
+\]
+An integral schedule induces an LP solution of cost at most its total flow time since service of duration
+$p$ completed by time $c$ has average time at most $c-p/2$,
+and using left slot endpoints only reduces the cost.
+
+Put $x_{ij}=\sum_t y_{ijt}/p_{ij}$, $W=\sum_{ij}p_{ij}x_{ij}\le2F$,
+$D_0=\max(p_{\min},W/N^2)$ and $D_k=2^kD_0$.
+Class zero has sizes at most $D_0$, class $k\ge1$ has sizes in
+$(D_{k-1},D_k]$. Apply Lemma~\ref{round} to machine-class rows with
+costs $p_{ij}$. Integral work $W_I$ is at most $W$. On a machine the
+increase in work released in any interval in classes through $k$ is
+at most $2C_* B(N)D_k$ by the geometric sum.
+
+Give smaller classes preemptive priority on each machine, breaking
+ties by release order and never idling with work available.
+Spread fractional service uniformly in each slot. Let $V^I_{\le k}$
+and $V^F_{\le k}$ be remaining work through class $k$ on this machine
+at any time. When the integral group is backlogged, compare from
+the start of its current busy period. It uses full capacity whereas
+the fractional group uses at most full capacity. Thus
+$V^I_{\le k}\le V^F_{\le k}+2C_*B(N)D_k$.
+In class $k\ge1$ at most one job is partially processed. Every other
+unfinished job requires more than $D_k/2$. Their count including
+the partial job is bounded by
+\[
+ (1+4C_* B(N))\one_{\{\text{machine busy}\}}+2V^F_{\le k}/D_k .
+\]
+If $D_0=p_{\min}$ this also covers class zero. Otherwise class zero
+has highest priority and total flow at most $N^2D_0=W$.
+
+Since $W_I\le W$, the largest integral class index is at most
+$\lceil\log_2(\min(W,p_{\max})/D_0)\rceil$, which is
+$O(1+\min(\log N,\log P))$. When the count bounds are summed,
+the coefficient of any fractional residual $R_{ij}(u)$ is at most
+$4/p_{ij}$ by geometric summation. The residual is zero before release.
+Integrating gives total busy time $W_I$ and
+\[
+ \sum_{ij}\int R_{ij}(u)/p_{ij}\,\dd u
+ =\sum_{ijt}y_{ijt}(t-r_j+1/2)/p_{ij}\le F ,
+\]
+using $p_{ij}\ge1$. Total flow is the integral of the unfinished
+job count. Combining the bounds proves the assertion.
+\end{proof}
+
+\clearpage
+\section*{Scope of the estimates}
+The proof locates a possible obstruction to a constant bound.
+For example, fix the arc weights and a number $b$ sufficiently large.
+If $\sum_t(d_t-(15/8)D_t)>bM$, then more than $bM/2$ of the
+positive contributions must come from levels with
+$r_t<\exp(-c b^3)$ for some absolute $c>0$. Indeed, apply
+Proposition~\ref{band} to $[\exp(-c b^3),2]$ and choose $c$ small
+enough. This observation concerns the tree inequality. A lower
+bound for that inequality alone would not give a lower bound for
+the best signing.
+
+\section*{Contributions and disclosure}
+\credit{} directed the research, specified the problem and the
+verification criteria, and takes responsibility for this paper.
+ChatGPT assisted with mathematical derivations, proof checks,
+literature comparisons, verification code and manuscript preparation.
+The arguments above do not rely on the finite checks.
+\par\smallskip\noindent\rights
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ban} W. Banaszczyk. \href{https://doi.org/10.1002/rsa.20373}{On series of signed vectors and their rearrangements}. \emph{Random Structures \& Algorithms} 40 (2012), 301--316.
+\bibitem{bk} N. Bansal and J. Kulkarni.
+\href{https://arxiv.org/abs/1401.7284v2}{Minimizing Flow-Time on Unrelated Machines}.
+arXiv:1401.7284v2, 2015.
+\bibitem{brs} N. Bansal, L. Rohwedder and O. Svensson.
+\href{https://arxiv.org/abs/2202.02217v1}{Flow Time Scheduling and Prefix Beck-Fiala}.
+arXiv:2202.02217v1, 2022.
+\bibitem{hol} L. Hollom.
+\href{https://hexagonmath.org/pdf/2612.00337v1}{Simultaneous Euclidean Sign-Sequence and Koml\'os Bounds}.
+Hexagon 2612.00337v1, 2026.
+\bibitem{kl} S. R. Karingula and S. Lovett.
+\href{https://arxiv.org/abs/2609.20979v2}{An elementary proof of the Koml\'os conjecture}.
+arXiv:2609.20979v2, 2026.
+\bibitem{sb} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/The-Euclidean-Steinitz-Bergstrom-theorem-September-24-2026}{The Euclidean Steinitz--Bergstr\"om theorem}.
+OpenAI Math Release, September 2026.
+\bibitem{pre} A. Pr\'ekopa. On logarithmic concave measures and functions.
+\emph{Acta Scientiarum Mathematicarum (Szeged)} 34 (1973), 335--343.
+\end{thebibliography}
+\end{document}

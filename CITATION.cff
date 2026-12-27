@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint."
+title: "Verification code for weighted edge prefix discrepancy"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Zhonghan
+version: "1.0.0"
+date-released: 2026-12-27
+url: "https://wangzhonghan311.github.io/research/weighted-edge-prefix/"
+repository-code: "https://github.com/Wangzhonghan311/weighted-edge-prefix"
+preferred-citation:
+  type: article
+  title: "A cube-root logarithmic bound for prefix discrepancy of weighted edge vectors"
+  authors:
+    - family-names: Wang
+      given-names: Zhonghan
+      orcid: "https://orcid.org/0009-0005-0318-3804"
+  year: 2026
+  url: "https://wangzhonghan311.github.io/research/weighted-edge-prefix/"

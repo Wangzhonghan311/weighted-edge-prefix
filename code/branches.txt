@@ -1,0 +1,2 @@
+side 5 support 215 TV 1/5 1/5 1/5 internal 15 paths 16 max center 13/10 max |s| 79/60
+side 6 support 348 TV 1/6 1/6 1/6 internal 15 paths 16 max center 311/240 max |s| 90733/69120
