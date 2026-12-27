@@ -2,7 +2,7 @@
 
 **Zhonghan Wang · Preprint 1.0.0 · 27 December 2026**
 
-[Paper](two-sparse-prefix.pdf) · [LaTeX source](src/main.tex) · [Checks](code/) · [Research page](https://wangzhonghan311.github.io/research/weighted-edge-prefix/)
+[Paper](two-sparse-prefix.pdf) · [DOI 10.5281/zenodo.25672851](https://doi.org/10.5281/zenodo.25672851) · [LaTeX source](src/main.tex) · [Checks](code/) · [Research page](https://wangzhonghan311.github.io/research/weighted-edge-prefix/)
 
 For an ordered sequence of $n$ vectors $a e_i-b e_j$ with $i\ne j$ and $a,b\in[0,1/2]$, Theorem 1 gives one signing whose maximum absolute coordinate over all prefixes is $O((\log(2n))^{1/3})$. The same order holds for all consecutive intervals. Section 7 gives applications to the maximum and total flow-time relaxations for unrelated machines.
 
