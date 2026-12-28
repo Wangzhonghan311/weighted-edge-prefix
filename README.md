@@ -1,28 +1,34 @@
 # A constant bound for two-sparse prefix discrepancy
 
-Zhonghan Wang · Preprint 2.0.0 · 28 December 2026
+Zhonghan Wang · [Manuscript](paper/main.pdf) · [LaTeX](paper/main.tex) · [Archived proof and paper](https://doi.org/10.5281/zenodo.25709439)
 
-[Paper](two-sparse-prefix.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25709439) · [Lean 4 supplement](two-sparse-lean-v2.zip) · [Research page](https://wangzhonghan311.github.io/research/weighted-edge-prefix/)
+Choose a sign for each column of a real matrix in its given order. If every column has at most two nonzero entries and their absolute values sum to at most one, a single choice keeps each running row sum bounded by 3 × 2^320 in absolute value. The constant is independent of the number of rows and columns.
 
-For every prescribed finite sequence of real vectors with at most two nonzero entries per vector and ℓ₁ norm at most one, a single signing bounds the absolute value of every coordinate of every prefix by 3 × 2³²⁰. The bound is independent of dimension and length. For weighted edges with opposite signs and endpoint magnitudes at most 1/2, the prefix bound is 2³²⁰ and the same signing bounds every contiguous interval by 2³²¹. A finite distribution supplies the branching step in a proof using real prices on a binary tree. The Lean 4 supplement proves the weighted-edge theorem and the general two-sparse prefix bound. The scheduling applications are mathematical arguments outside the formalization. Liu and Reis also establish the constant bound in Two-sparse prefix Beck–Fiala (Hexagon 2612.09576v1), published before this revision. We give a proof based on a real-price inequality and supply the Lean source.
+## What the two statements check
 
-## What changed
+* [EdgePrefix.original](Proof/Original.lean) proves Theorem 1. There are at least two rows and one column. Each column has two distinct designated endpoints with opposite orientations and independent magnitudes in the closed interval [0, 1/2]. Zero weights and repeated edges are allowed. One signing works for all rows, with bound 2^320 on all prefixes including the empty prefix and 2^321 on all nonempty contiguous intervals.
+* [EdgePrefix.sparseBound](Proof/FiveClaims.lean) proves the explicit bound in Corollary 2. It allows arbitrary real signs of the entries, zero or singleton supports and empty dimensions. Boolean values encode the two signs. The comparison of optimal discrepancy functions in the paper is outside this statement.
 
-Version 2 replaces the cube-root logarithmic bound in [version 1](https://doi.org/10.5281/zenodo.25672851) with an absolute constant. It includes the reduction for arbitrary real two-sparse columns and a finite distribution in Lemma 3. The result establishes existence. It does not supply a polynomial-time signing algorithm.
+This is an offline existence result. The two targets do not certify an efficient signing algorithm, the scheduling applications or the examples in the appendix.
+
+## Sources and provenance
+
+The [archived paper](https://doi.org/10.5281/zenodo.25709439), Section 1, gives both statements. The general case addresses [Conjecture 4](https://arxiv.org/abs/2202.02217v1). The proof passes through an inequality for prices on a binary tree. Lemma 3 uses a finite distribution and adapts [Hollom, Lemma 3.2](https://hexagonmath.org/abs/2612.00337v1). The accompanying manuscript identifies the analytical ingredients in Section 2. The proof and formalization were developed independently. No priority claim is made.
+
+This branch ports the author's [Lean 4.34.1 development](https://github.com/Wangzhonghan311/weighted-edge-prefix/tree/9ff282c36a3853715af17286e4bf6f2d05cf61f9/Lean) to Lean 4.37.0-rc2 and the pinned Mathlib in lake-manifest.json. It updates imports, declaration visibility and proofs affected by API changes. The manuscript refers to the archived toolchain.
 
 ## Verification
 
-The complete Lean source is in two-sparse-lean-v2.zip. Unpack it into a clean directory and follow README.md there. FiveClaims.lean gives five endpoints and an equivalence theorem for the one-sided optimum. Start with Original.lean for explicit signs, Main.lean for the edge theorem and SparseMain.lean for arbitrary two-sparse vectors. The only permitted axioms are propext, Classical.choice and Quot.sound. The formal claims exclude the scheduling applications and the appendix.
+Run these commands from the repository root with elan installed.
 
-Use Lean 4.34.1 and mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612. Run python3 verify_stage3.py --replay from the extracted supplement with MATHLIB_DIR pointing to that checkout. The release does not include dependency caches. From the paper directory, run the following commands to check file integrity and build the PDF with Tectonic.
+```sh
+lake exe cache get
+lake build Solution Challenge
+lake env leanchecker --fresh Solution
+```
 
-~~~sh
-shasum -a 256 -c SHA256SUMS
-SOURCE_DATE_EPOCH=1798416000 tectonic src/main.tex
-~~~
+[Challenge](Challenge.lean) contains two unproved reference statements for Comparator. [Solution](Solution.lean) imports the proofs without importing Challenge. The permitted axioms are propext, Classical.choice and Quot.sound. [Comparator configuration](comparator.json) names both targets.
 
-## Contributions and licensing
+Zhonghan Wang directed the project and specified the verification objectives. ChatGPT and OpenAI Codex assisted with the mathematical argument, manuscript, Lean proofs and checks. Gemini reviewed an earlier informal argument. Local checks include Lean compilation, comparison of the statements, axiom inspection and con-ron. No independent human certification is claimed.
 
-Zhonghan Wang directed the research, specified the problem and the verification criteria, and takes responsibility for this paper. ChatGPT assisted with the mathematical arguments, literature comparisons, manuscript preparation and Lean formalization. A separate AI system reviewed an earlier draft of the mathematical argument.
-
-The manuscript and source are under CC BY 4.0. Original Lean and Python code is under Apache 2.0.
+The proof code is licensed under [Apache 2.0](LICENSE). The manuscript and its source in paper/ are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

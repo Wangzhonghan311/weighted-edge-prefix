@@ -1,0 +1,66 @@
+version: v0.4
+project:
+  name: A constant bound for two-sparse prefix discrepancy
+  description: >-
+    Given any ordered finite sequence of real columns with at most two nonzero entries
+    and sum of absolute values at most one per column, a single signing bounds every
+    coordinate of every prefix by three times 2^320. For weighted edges with opposite
+    orientations and endpoint weights in [0, 1/2], one signing gives 2^320 on prefixes
+    and 2^321 on all contiguous intervals. Neither bound depends on the length or dimension.
+  authors: [Zhonghan Wang]
+  responsible_maintainers: [Zhonghan Wang]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D40]
+sources:
+- title: A constant bound for two-sparse prefix discrepancy
+  type: paper
+  authors: [Zhonghan Wang]
+  location: https://doi.org/10.5281/zenodo.25709439
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: Theorem 1 and the explicit bound in Corollary 2 in Section 1. These statements are unchanged in the accompanying revision.
+- title: Flow Time Scheduling and Prefix Beck-Fiala
+  type: paper
+  authors: [Nikhil Bansal, Lars Rohwedder, Ola Svensson]
+  location: https://arxiv.org/abs/2202.02217v1
+  relationship: background
+  note: Conjecture 4 supplies the two-sparse question.
+- title: Simultaneous Euclidean Sign-Sequence and Komlós Bounds
+  type: paper
+  authors: [L. Hollom]
+  location: https://hexagonmath.org/abs/2612.00337v1
+  relationship: adapts
+  note: The branching argument in Lemma 3 of the paper adapts the marking method of Lemma 3.2, using a finite law.
+related_formalizations:
+- id: https://github.com/Wangzhonghan311/weighted-edge-prefix/tree/9ff282c36a3853715af17286e4bf6f2d05cf61f9/Lean
+  relationship: adapts
+  note: Port of the author's Lean 4.34.1 proof to the module system and updated Mathlib, with a separate statement file.
+status:
+  scope: The weighted-edge prefix and interval bounds and the explicit two-sparse prefix bound. No efficient algorithm or scheduling theorem is certified here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+  - method: manual
+    tool_setup: Zhonghan Wang chose the problem and directed the research and verification.
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Mathematical reasoning, Lean implementation, port, compilation, verification and manuscript preparation.
+  notes: ChatGPT assisted with the research. Gemini reviewed an earlier informal argument. Challenge contains two statement placeholders outside the solution.
+review:
+  status: self-assessed
+  notes: Local compilation, comparison of both statements, axiom queries and a con-ron check. No claim of independent human review.
+alignment:
+  namespace: EdgePrefix
+  statements:
+  - source: Theorem 1 including the interval conclusion
+    lean: EdgePrefix.original
+    module: Proof.Original
+    status: proved
+  - source: Explicit upper bound in Corollary 2
+    lean: EdgePrefix.sparseBound
+    module: Proof.FiveClaims
+    status: proved

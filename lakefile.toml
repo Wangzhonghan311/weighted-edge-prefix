@@ -1,0 +1,17 @@
+name = "edgeprefixv2"
+version = "2.0.1"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "4ff82958b7858075a295783dd7afde928a214438"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Proof"
