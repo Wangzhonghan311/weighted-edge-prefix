@@ -30,7 +30,7 @@
 \title{A constant bound for two-sparse prefix discrepancy}
 \author{\href{https://orcid.org/0009-0005-0318-3804}{Zhonghan Wang}}
 \newcommand{\credit}{Zhonghan Wang}
-\newcommand{\archiveinfo}{\href{https://doi.org/10.5281/zenodo.25709439}{Earlier version and Lean supplement}\quad\href{https://doi.org/10.5281/zenodo.25672851}{Version 1.0.0}\quad\href{https://github.com/Wangzhonghan311/weighted-edge-prefix/releases/tag/v2.0.0}{Source release}}
+\newcommand{\archiveinfo}{\href{https://doi.org/10.5281/zenodo.25709439}{v2.0.0 and Lean supplement}\quad\href{https://doi.org/10.5281/zenodo.25672851}{v1.0.0}\quad\href{https://github.com/Wangzhonghan311/weighted-edge-prefix/releases/tag/v2.0.0}{v2.0.0 source release}}
 \date{28 December 2026 \quad $\cdot$ \quad Version 2.0.1}
 \begin{document}
 \maketitle
@@ -1609,10 +1609,14 @@ restricted accounting rule only.
 
 \clearpage
 \section*{Research materials and contributions}
-The proof of the constant bound and its Lean formalization were
-developed independently. Both were complete before the literature
-check that identified a concurrent proof of the constant bound.
-No claim of priority is made.
+We independently proved the constant bound and formalized it in Lean~4
+before learning of the concurrent work of Liu and Reis~\cite{lr}.
+Their Theorem~1 gives an equivalent bound up to a constant factor.
+Their Corollary~4 gives the same asymptotic scheduling bounds.
+They use a continuous density for rounding (Appendix~A) and a fixed point
+to handle unequal weights (Section~4.5). Our proof uses a finite
+distribution in Lemma~3 and a tree inequality for arbitrary real prices.
+We make no claim of priority.
 
 \medskip\noindent
 \credit{} directed the research, specified the problem and the
@@ -1656,5 +1660,8 @@ OpenAI Math Release, September 2026.
 \bibitem{bk} N. Bansal and J. Kulkarni.
 \href{https://arxiv.org/pdf/1401.7284v2}{Minimizing Flow-Time on Unrelated Machines}.
 arXiv:1401.7284v2 (2015).
+\bibitem{lr} S. Liu and V. Reis.
+\href{https://hexagonmath.org/pdf/2612.09576v1}{Two-sparse prefix Beck--Fiala}.
+Hexagon 2612.09576v1 (2026).
 \end{thebibliography}
 \end{document}
