@@ -2,7 +2,7 @@
 \usepackage[margin=1.0in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A constant bound for two-sparse prefix discrepancy},pdfauthor={Zhonghan Wang},pdfsubject={Preprint, version 2.0.0}}
+\hypersetup{pdftitle={A constant bound for two-sparse prefix discrepancy},pdfauthor={Zhonghan Wang},pdfsubject={Preprint, version 2.0.1}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -30,8 +30,8 @@
 \title{A constant bound for two-sparse prefix discrepancy}
 \author{\href{https://orcid.org/0009-0005-0318-3804}{Zhonghan Wang}}
 \newcommand{\credit}{Zhonghan Wang}
-\newcommand{\archiveinfo}{\href{https://doi.org/10.5281/zenodo.25709439}{Version 2.0.0 and supplement}\quad\href{https://doi.org/10.5281/zenodo.25672851}{Version 1.0.0}\quad\href{https://github.com/Wangzhonghan311/weighted-edge-prefix/releases/tag/v2.0.0}{Source release}}
-\date{28 December 2026 \quad $\cdot$ \quad Version 2.0.0}
+\newcommand{\archiveinfo}{\href{https://doi.org/10.5281/zenodo.25709439}{v2.0.0 and Lean supplement}\quad\href{https://doi.org/10.5281/zenodo.25672851}{v1.0.0}\quad\href{https://github.com/Wangzhonghan311/weighted-edge-prefix/releases/tag/v2.0.0}{v2.0.0 source release}}
+\date{28 December 2026 \quad $\cdot$ \quad Version 2.0.1}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -48,8 +48,7 @@ one row motion need not be paid for at every scale. We derive
 consequences for two flow-time relaxations by mathematical
 reductions outside the formalization. The accompanying Lean~4
 development proves the weighted-edge theorem and the general
-two-sparse prefix bound. Liu and Reis established existence of an absolute
-constant and both asymptotic flow-time bounds before this revision.
+two-sparse prefix bound.
 \end{abstract}
 
 \section{Statements and the tree inequality}\label{s:statement}
@@ -88,16 +87,10 @@ Apply $L$ to signed prefixes, using $\n{L}_{\infty\to\infty}=3$ and
 multiplying the chosen signs by the preassigned $\delta_t$.
 \end{proof}
 
-The constant-bound question in
-\cite[Conjecture 4]{brs} and \cite[Open Question 1]{cs}
-has also been answered affirmatively by Liu and Reis
-\cite[Theorem 1]{lr}, whose preprint appeared before this revision.
-They allow entries in $[-1,1]$ with at most two nonzeros. Dividing by
-two gives our $\ell_1$ normalization, so the two existence results are
-equivalent up to constants. Their Corollary~4 gives both asymptotic flow-time
-bounds discussed here. We give a different proof through the real-price
-inequality below, with an explicit constant and a Lean~4 proof of
-the prefix bound. We make no priority claim for the constant bound.
+Corollary~\ref{cor:two} answers the two-sparse question in
+\cite[Conjecture 4]{brs} and \cite[Open Question 1]{cs}.
+Our route to the bound is a real-price inequality on a binary tree.
+We give an explicit constant and a Lean~4 proof.
 The lower bound of \cite[Theorem 1]{cs} varies with sparsity.
 For other reductions, including a reverse implication from a one-sided
 bound and a reduction to equal transfers, see \cite{aftd}. We use
@@ -178,8 +171,6 @@ predecessor in \cite[Section 3]{kl}. We construct the initial law
 on a finite set by taking a difference of two lattice points and
 weighting their joint distribution by a product of correlation
 windows. This lets us control the cost of deleting any one row.
-For a related marking construction with a continuous density see
-\cite[Theorem 23 and Appendix A]{lr}.
 
 \begin{lemma}\label{lem:branch}
 Let $A_0=1280$. Consider finitely many real linear forms in $k$
@@ -1618,6 +1609,16 @@ restricted accounting rule only.
 
 \clearpage
 \section*{Research materials and contributions}
+We independently proved the constant bound and formalized it in Lean~4
+before learning of the concurrent work of Liu and Reis~\cite{lr}.
+Their Theorem~1 gives an equivalent bound up to a constant factor.
+Their Corollary~4 gives the same asymptotic scheduling bounds.
+They use a continuous density for rounding (Appendix~A) and a fixed point
+to handle unequal weights (Section~4.5). Our proof uses a finite
+distribution in Lemma~3 and a tree inequality for arbitrary real prices.
+We make no claim of priority.
+
+\medskip\noindent
 \credit{} directed the research, specified the problem and the
 verification criteria, and takes responsibility for this paper.
 ChatGPT assisted with the mathematical arguments, literature
@@ -1639,9 +1640,6 @@ The original verification code is licensed under Apache 2.0.
 \bibitem{brs} N. Bansal, L. Rohwedder and O. Svensson.
 \href{https://arxiv.org/pdf/2202.02217v1}{Flow Time Scheduling and Prefix Beck-Fiala}.
 arXiv:2202.02217v1 (2022).
-\bibitem{lr} S. Liu and V. Reis.
-\href{https://hexagonmath.org/pdf/2612.09576v1}{Two-sparse prefix Beck--Fiala}.
-Hexagon 2612.09576v1 (2026).
 \bibitem{cs} B. Cookson and N. Shah.
 \href{https://hexagonmath.org/pdf/2612.08645v1}{The $\ell_1$ Prefix Beck--Fiala Conjecture Is False}.
 Hexagon 2612.08645v1 (2026).
@@ -1662,5 +1660,8 @@ OpenAI Math Release, September 2026.
 \bibitem{bk} N. Bansal and J. Kulkarni.
 \href{https://arxiv.org/pdf/1401.7284v2}{Minimizing Flow-Time on Unrelated Machines}.
 arXiv:1401.7284v2 (2015).
+\bibitem{lr} S. Liu and V. Reis.
+\href{https://hexagonmath.org/pdf/2612.09576v1}{Two-sparse prefix Beck--Fiala}.
+Hexagon 2612.09576v1 (2026).
 \end{thebibliography}
 \end{document}
