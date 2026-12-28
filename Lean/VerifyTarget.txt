@@ -1,0 +1,19 @@
+import Main
+open EdgePrefix
+theorem required :
+  ∀ (m n : ℕ), 2 ≤ m → 1 ≤ n → ∀ v : Fin n → Edge m,
+    ∃ s : Fin n → Bool,
+      (∀ k : ℕ, k ≤ n → ∀ r : Fin m, |block v s 0 k r| ≤ (2 : ℝ)^320) ∧
+      (∀ l u : ℕ, l < u → u ≤ n → ∀ r : Fin m, |block v s l u r| ≤ (2 : ℝ)^321) :=
+  EdgePrefix.main
+theorem requiredGap : EdgePrefix.GapTarget := EdgePrefix.gapMain
+#print EdgePrefix.Edge
+#print EdgePrefix.coord
+#print EdgePrefix.block
+#print EdgePrefix.Target
+#print EdgePrefix.GapTarget
+#check EdgePrefix.main
+#print axioms EdgePrefix.main
+#print axioms EdgePrefix.gapMain
+#print axioms required
+#print axioms requiredGap

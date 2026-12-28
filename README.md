@@ -1,45 +1,28 @@
-# A cube-root logarithmic bound for prefix discrepancy of weighted edge vectors
+# A constant bound for two-sparse prefix discrepancy
 
-**Zhonghan Wang · Preprint 1.0.0 · 27 December 2026**
+Zhonghan Wang · Preprint 2.0.0 · 28 December 2026
 
-[Paper](two-sparse-prefix.pdf) · [DOI 10.5281/zenodo.25672851](https://doi.org/10.5281/zenodo.25672851) · [LaTeX source](src/main.tex) · [Checks](code/) · [Research page](https://wangzhonghan311.github.io/research/weighted-edge-prefix/)
+[Paper](two-sparse-prefix.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25709439) · [Lean 4 supplement](two-sparse-lean-v2.zip) · [Research page](https://wangzhonghan311.github.io/research/weighted-edge-prefix/)
 
-For an ordered sequence of $n$ vectors $a e_i-b e_j$ with $i\ne j$ and $a,b\in[0,1/2]$, Theorem 1 gives one signing whose maximum absolute coordinate over all prefixes is $O((\log(2n))^{1/3})$. The same order holds for all consecutive intervals. Section 7 gives applications to the maximum and total flow-time relaxations for unrelated machines.
+For every prescribed finite sequence of real vectors with at most two nonzero entries per vector and ℓ₁ norm at most one, a single signing bounds the absolute value of every coordinate of every prefix by 3 × 2³²⁰. The bound is independent of dimension and length. For weighted edges with opposite signs and endpoint magnitudes at most 1/2, the prefix bound is 2³²⁰ and the same signing bounds every contiguous interval by 2³²¹. A finite distribution supplies the branching step in a proof using real prices on a binary tree. The Lean 4 supplement proves the weighted-edge theorem and the general two-sparse prefix bound. The scheduling applications are mathematical arguments outside the formalization. Liu and Reis also establish the constant bound in Two-sparse prefix Beck–Fiala (Hexagon 2612.09576v1), published before this revision. We give a proof based on a real-price inequality and supply the Lean source.
 
-The theorem is existential. Whether an absolute constant suffices for the one-sided interval problem remains open.
+## What changed
 
-## Reproduce the finite checks
+Version 2 replaces the cube-root logarithmic bound in [version 1](https://doi.org/10.5281/zenodo.25672851) with an absolute constant. It includes the reduction for arbitrary real two-sparse columns and a finite distribution in Lemma 3. The result establishes existence. It does not supply a polynomial-time signing algorithm.
 
-Run the following from the root of this package with Python 3.11 or later. No third-party packages are needed.
+## Verification
+
+The complete Lean source is in two-sparse-lean-v2.zip. Unpack it into a clean directory and follow README.md there. FiveClaims.lean gives five endpoints and an equivalence theorem for the one-sided optimum. Start with Original.lean for explicit signs, Main.lean for the edge theorem and SparseMain.lean for arbitrary two-sparse vectors. The only permitted axioms are propext, Classical.choice and Quot.sound. The formal claims exclude the scheduling applications and the appendix.
+
+Use Lean 4.34.1 and mathlib4 d13f23b723b8a846827a245b89c10fc7d3f11612. Run python3 verify_stage3.py --replay from the extracted supplement with MATHLIB_DIR pointing to that checkout. The release does not include dependency caches. From the paper directory, run the following commands to check file integrity and build the PDF with Tectonic.
 
 ~~~sh
-python3 -I -S -B code/verify.py
 shasum -a 256 -c SHA256SUMS
+SOURCE_DATE_EPOCH=1798416000 tectonic src/main.tex
 ~~~
-
-The verifier compares each output with the accompanying text file. It then checks that four separate algebraic errors cause assertion failures.
-
-| Program | Scope |
-| --- | --- |
-| tree.py | Exact elimination for small binary trees, matching primal and dual values, and exhaustive sign enumeration. Includes 215 nonzero words of length three from the six displayed columns in the script. |
-| branches.py | Two discrete input distributions, each with 16 histories of length four. Checks label laws and common controls. |
-| potential.py | Exact enumeration of tie blocks in dimension three. Checks 1,458 segments at the endpoints and midpoint, plus two one-batch scheduling examples. |
-| thresholds.py | 2,251 rational checks of the normalization and gain thresholds. |
-
-These tests illustrate individual steps. The paper gives the proofs for unrestricted sizes. In tree.txt the field leaf-needed counts returned certificates with positive terminal cost. Another optimal certificate for the same word could have zero terminal cost.
-
-## Build the paper
-
-The bibliography is embedded in the source. With Tectonic and a populated TeX bundle, run
-
-~~~sh
-SOURCE_DATE_EPOCH=1798329600 tectonic --only-cached src/main.tex
-~~~
-
-This writes src/main.pdf. The distributed PDF is two-sparse-prefix.pdf. Font and engine versions can affect binary reproducibility.
 
 ## Contributions and licensing
 
-Zhonghan Wang directed the research, specified the problem and the verification criteria, and takes responsibility for the paper. ChatGPT assisted with mathematical derivations, proof checks, literature comparisons, verification code and manuscript preparation.
+Zhonghan Wang directed the research, specified the problem and the verification criteria, and takes responsibility for this paper. ChatGPT assisted with the mathematical arguments, literature comparisons, manuscript preparation and Lean formalization. A separate AI system reviewed an earlier draft of the mathematical argument.
 
-The paper and its LaTeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original Python programs are licensed under the [Apache License 2.0](code/LICENSE).
+The manuscript and source are under CC BY 4.0. Original Lean and Python code is under Apache 2.0.
